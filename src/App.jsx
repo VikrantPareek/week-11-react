@@ -1,11 +1,23 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react";
 
-function App() {
-  return <div>Hello</div>
+// CUSTOM HOOK
+function useCounter() {
+  let [count, setCount] = useState(0);
+
+  function increaseCount() {
+    setCount(count + 1);
+  }
+
+  return {
+    count,
+    increaseCount,
+  };
 }
 
-export default App
+function App() {
+  let { count, increaseCount } = useCounter();
+
+  return <button onClick={increaseCount}>Increase Count {count}</button>;
+}
+
+export default App;
