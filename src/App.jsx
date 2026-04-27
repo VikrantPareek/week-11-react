@@ -1,31 +1,70 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-function useFetch() {
-  let [data, setData] = useState({});
-
-  async function getData() {
-    let response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
-    let json = await response.json();
-    setData(json);
-  }
+// Custom Hook
+function usePrev(val) {
+  let ref = useRef(null);
 
   useEffect(() => {
-    getData();
-  }, []);
+    ref.current = val;
+  }, [val]);
 
-  return data;
+  return ref.current;
 }
 
 function App() {
-  let data = useFetch();
+  let [count, setCount] = useState(0);
+  let ref = usePrev(count);
+
+  function increaseCount() {
+    setCount(count + 1);
+  }
+
   return (
     <div>
-      <h1>Title: {data.title}</h1> <h1>Body: {data.body}</h1>
+      The previous value was {ref} <br /><br />
+      <button onClick={increaseCount}>Count is {count}</button>
     </div>
   );
 }
 
 export default App;
+
+
+
+
+// import { useEffect, useState } from "react";
+
+// // Custom Hook
+// function useFetch() {
+//   let [data, setData] = useState({});
+
+//   async function getData() {
+//     let response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+//     let json = await response.json();
+//     setData(json);
+//   }
+
+//   useEffect(() => {
+//     getData();
+//   }, []);
+
+//   return data;
+// }
+
+// function App() {
+//   let data = useFetch();
+//   return (
+//     <div>
+//       <h1>Title: {data.title}</h1> <h1>Body: {data.body}</h1>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+
+
 
 // import { useState } from "react";
 
