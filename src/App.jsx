@@ -1,23 +1,53 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-// CUSTOM HOOK
-function useCounter() {
-  let [count, setCount] = useState(0);
+function useFetch() {
+  let [data, setData] = useState({});
 
-  function increaseCount() {
-    setCount(count + 1);
+  async function getData() {
+    let response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+    let json = await response.json();
+    setData(json);
   }
 
-  return {
-    count,
-    increaseCount,
-  };
+  useEffect(() => {
+    getData();
+  }, []);
+
+  return data;
 }
 
 function App() {
-  let { count, increaseCount } = useCounter();
-
-  return <button onClick={increaseCount}>Increase Count {count}</button>;
+  let data = useFetch();
+  return (
+    <div>
+      <h1>Title: {data.title}</h1> <h1>Body: {data.body}</h1>
+    </div>
+  );
 }
 
 export default App;
+
+// import { useState } from "react";
+
+// // CUSTOM HOOK
+// function useCounter() {
+//   let [count, setCount] = useState(0);
+
+//   function increaseCount() {
+//     setCount(count + 1);
+//   }
+
+//   return {
+//     count,
+//     increaseCount,
+//   };
+// }
+
+// // Main Component
+// function App() {
+//   let { count, increaseCount } = useCounter();
+
+//   return <button onClick={increaseCount}>Increase Count {count}</button>;
+// }
+
+// export default App;
