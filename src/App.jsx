@@ -1,33 +1,74 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
-// Custom Hook
-function usePrev(val) {
-  let ref = useRef(null);
+// CUSTOM HOOK
+function useDebounce(fn) {
+  let timerRef = useRef(null);
 
-  useEffect(() => {
-    ref.current = val;
-  }, [val]);
+  function debouncedFunction() {
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(fn, 100);
+  }
 
-  return ref.current;
+  return debouncedFunction;
 }
 
 function App() {
-  let [count, setCount] = useState(0);
-  let ref = usePrev(count);
 
-  function increaseCount() {
-    setCount(count + 1);
+  function expensiveFn() {
+    console.log("expensive work");
   }
+
+  let debouncedFn = useDebounce(expensiveFn);
 
   return (
     <div>
-      The previous value was {ref} <br /><br />
-      <button onClick={increaseCount}>Count is {count}</button>
+      <input type="text" onChange={debouncedFn} />
     </div>
   );
 }
 
 export default App;
+
+
+
+
+
+
+
+// import { useEffect, useRef, useState } from "react";
+
+// // Custom Hook
+// function usePrev(val) {
+//   let ref = useRef(null);
+
+//   useEffect(() => {
+//     ref.current = val;
+//   }, [val]);
+
+//   return ref.current;
+// }
+
+// function App() {
+//   let [count, setCount] = useState(0);
+//   let ref = usePrev(count);
+
+//   function increaseCount() {
+//     setCount(count + 1);
+//   }
+
+//   return (
+//     <div>
+//       The previous value was {ref} <br /><br />
+//       <button onClick={increaseCount}>Count is {count}</button>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+
+
 
 
 
@@ -61,6 +102,10 @@ export default App;
 // }
 
 // export default App;
+
+
+
+
 
 
 
